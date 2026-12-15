@@ -1,0 +1,227 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Fluid mechanics lecture notes</title>
+<meta name="claude:search" content="Interactive B.Tech civil engineering fluid mechanics notes by Er. Bhola Sankar Soren. Readers move sliders to see viscosity, manometers, forces on gates, floating bodies, streamlines, Bernoulli's equation, flow measurement, jets, pipe flow, head loss and model scaling, then take a quiz.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: field-book header, chapter strip, one lecture per view: notes then instrument panel */
+:root{--bg:#eef5f6;--panel:#fff;--ink:#0d2430;--mute:#4b6472;--line:#c5dade;--green:#006d80;--red:#b84a12;--blue:#3b4fa8;--soft:#dcedf0;--on:#fff;
+--head:'Barlow Condensed','Arial Narrow',sans-serif;--body:'Source Sans 3',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08161c;--panel:#0f222b;--ink:#e0eff3;--mute:#92b0bc;--line:#21404d;--green:#45c4da;--red:#ff9a5a;--blue:#97a8ff;--soft:#16313c;--on:#04141a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#08161c;--panel:#0f222b;--ink:#e0eff3;--mute:#92b0bc;--line:#21404d;--green:#45c4da;--red:#ff9a5a;--blue:#97a8ff;--soft:#16313c;--on:#04141a;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--body)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{padding-block:28px 14px}
+h1{font:700 clamp(36px,7vw,62px)/1 var(--head);margin:0;text-wrap:balance}
+header p{margin:6px 0 0;color:var(--mute)}
+.by{font-weight:700;color:var(--ink)}
+.rod{height:10px;background:repeating-radial-gradient(circle at 12px 10px,#0090a8 0 8px,transparent 9px 24px);border:1px solid var(--line);margin-top:16px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:5px 12px;border:1px solid var(--line);background:var(--panel);font:600 17px var(--head);border-radius:3px}
+nav a[aria-current]{background:var(--green);border-color:var(--green);color:var(--on)}
+main{padding-block:22px}
+section{display:none}section.on{display:block}
+h2{font:700 36px/1.1 var(--head);margin:0 0 6px}
+h3{font:700 23px var(--head);margin:22px 0 6px;color:var(--green)}
+p,ul,ol{max-width:70ch;margin:8px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:18px;margin-top:16px;align-items:start}
+.two>*{min-width:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px}
+.panel h3{margin-top:0}
+.f{font:600 14.5px/1.9 var(--mono);background:var(--soft);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:10px 0}
+.tip{border:1px dashed var(--red);border-radius:4px;padding:10px 12px;margin-top:14px}
+.tip b{color:var(--red)}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}
+label{font-size:14px;color:var(--mute);display:block}
+label output{font:600 14px var(--mono);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--green)}
+input[type=number],input[type=text],select{width:100%;font:15px var(--mono);padding:5px 6px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:3px}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin:10px 0}
+.out div{background:var(--soft);border-radius:4px;padding:6px 10px;font-size:13px;color:var(--mute)}
+.out b{display:block;font:600 17px var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font:14px var(--mono);font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:right;white-space:nowrap}
+th{font:700 15px var(--head);background:var(--soft)}
+td input[type=number]{width:74px;border:0;padding:2px}
+svg{width:100%;height:auto;display:block;background:var(--panel)}
+svg text{font:12px var(--mono);fill:var(--ink)}
+button{font:600 16px var(--head);padding:6px 14px;border:1px solid var(--green);background:var(--panel);color:var(--green);border-radius:3px;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.q{margin-bottom:16px}.q button{display:block;width:100%;text-align:left;margin-top:6px;font:400 16px var(--body);color:var(--ink);border-color:var(--line)}
+.q button.ok{border:2px solid var(--green);background:var(--soft)}.q button.no{border:2px solid var(--red)}
+footer{border-top:1px solid var(--line);padding-block:22px 40px;color:var(--mute);font-size:15px}
+.flow{stroke-dasharray:12 6;animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-18}}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}
+</style><header class="wrap">
+<h1>Fluid Mechanics</h1>
+<p>Interactive lecture notes for B.Tech Civil. Change the flow, the head or the shape and watch the water respond.</p>
+<p class="by">© 2026 Er. Bhola Sankar Soren. All rights reserved.</p>
+<div class="rod" aria-hidden="true"></div>
+</header>
+<nav aria-label="Chapters"><div class="wrap" id="nav"></div></nav>
+<main class="wrap">
+<section id="prop" data-t="1 Properties"><h2>Properties of fluids</h2><p>Good morning, class. A <b>fluid</b> deforms continuously under shear stress, however small. A solid resists by deforming a fixed amount. Know density, specific weight, specific gravity, viscosity, surface tension and compressibility.</p><div class="f">ρ = mass/volume     w = ρg     S = ρ/ρwater
+Newton’s law of viscosity:  τ = μ du/dy     ν = μ/ρ
+Capillary rise  h = 4σ cos θ / (ρgd)     Droplet Δp = 4σ/d</div><div class="two"><div class="panel"><h3>Plate sliding on a film</h3><div class="ctl"><label>Viscosity μ (Pa·s) = <output id="o_mu"></output><input type="range" id="mu" min="0.001" max="2" step="0.001" value="0.5"></label><label>Plate speed U (m/s) = <output id="o_U"></output><input type="range" id="U" min="0.1" max="3" step="0.1" value="1"></label><label>Film thickness (mm) = <output id="o_gap"></output><input type="range" id="gap" min="0.5" max="10" step="0.5" value="2"></label></div><svg id="s_vis" viewBox="0 0 520 220" role="img" aria-label="Velocity profile in a film"></svg><div class="out" id="r_vis"></div><p>Plate area 0.5 m². Linear velocity profile assumed.</p></div><div class="panel"><h3>Capillary tube</h3><div class="ctl"><label>Liquid<select id="liq"><option value="w">Water on glass</option><option value="m">Mercury on glass</option></select></label><label>Tube diameter (mm) = <output id="o_cd"></output><input type="range" id="cd" min="0.5" max="10" step="0.5" value="2"></label></div><svg id="s_cap" viewBox="0 0 520 220" role="img" aria-label="Capillary rise or depression"></svg><div class="out" id="r_cap"></div></div></div></section>
+<section id="press" data-t="2 Pressure"><h2>Pressure and manometry</h2><p>Pressure at a point in a static fluid is equal in all directions (<b>Pascal’s law</b>) and increases linearly with depth.</p><div class="f">p = ρgh        p absolute = p atmospheric + p gauge
+U-tube:  pA = ρm g h2 − ρf g h1</div><div class="panel"><h3>U-tube manometer</h3><div class="ctl"><label>Pipe fluid sp. gravity = <output id="o_sf"></output><input type="range" id="sf" min="0.7" max="1.5" step="0.05" value="1"></label><label>Manometer liquid sp. gravity = <output id="o_sm"></output><input type="range" id="sm" min="2" max="13.6" step="0.1" value="13.6"></label><label>h1 (cm) = <output id="o_h1"></output><input type="range" id="h1" min="0" max="50" step="1" value="10"></label><label>h2 (cm) = <output id="o_h2"></output><input type="range" id="h2" min="0" max="60" step="1" value="30"></label></div><svg id="s_man" viewBox="0 0 520 300" role="img" aria-label="U tube manometer"></svg><div class="out" id="r_man"></div><p>h1: pipe centre above the lower mercury level. h2: difference of the two levels. Right limb open to air.</p></div></section>
+<section id="force" data-t="3 Hydrostatic force"><h2>Force on submerged surfaces</h2><p>The total force is the pressure at the centroid times the area. It acts at the <b>centre of pressure</b>, which lies below the centroid because pressure grows with depth.</p><div class="f">F = ρg A h̄
+h_cp = h̄ + I_G sin²θ / (A h̄)      I_G = b d³/12</div><div class="panel"><h3>Rectangular gate in water</h3><div class="ctl"><label>Width b (m) = <output id="o_gb"></output><input type="range" id="gb" min="0.5" max="6" step="0.5" value="2"></label><label>Length d (m) = <output id="o_gd"></output><input type="range" id="gd" min="0.5" max="6" step="0.5" value="3"></label><label>Depth of top edge (m) = <output id="o_gs"></output><input type="range" id="gs" min="0" max="8" step="0.5" value="1"></label><label>Inclination to horizontal (°) = <output id="o_gt"></output><input type="range" id="gt" min="0" max="90" step="5" value="90"></label></div><svg id="s_gate" viewBox="0 0 520 280" role="img" aria-label="Gate and pressure diagram"></svg><div class="out" id="r_gate"></div></div><div class="tip"><b>Exam tip.</b> For a horizontal surface the centre of pressure coincides with the centroid.</div></section>
+<section id="buoy" data-t="4 Buoyancy"><h2>Buoyancy and floatation</h2><p><b>Archimedes’ principle</b>: the buoyant force equals the weight of fluid displaced. A floating body is stable when its <b>metacentre M</b> lies above its centre of gravity G.</p><div class="f">GM = KB + BM − KG        BM = I / V
+Rectangular block: BM = B²/(12h),  h = draught
+Righting moment = W · GM · sin θ</div><div class="panel"><h3>Floating block</h3><div class="ctl"><label>Width B (m) = <output id="o_bB"></output><input type="range" id="bB" min="1" max="8" step="0.5" value="4"></label><label>Height H (m) = <output id="o_bH"></output><input type="range" id="bH" min="1" max="6" step="0.5" value="3"></label><label>Block sp. gravity = <output id="o_bs"></output><input type="range" id="bs" min="0.1" max="1.1" step="0.05" value="0.6"></label><label>Heel angle (°) = <output id="o_bt"></output><input type="range" id="bt" min="0" max="15" step="1" value="8"></label></div><svg id="s_buoy" viewBox="0 0 520 300" role="img" aria-label="Heeled floating block"></svg><div class="out" id="r_buoy"></div><p>Block length 6 m. The drawing assumes a small angle of heel.</p></div><div class="tip"><b>Exam tip.</b> GM positive: stable. GM zero: neutral. GM negative: unstable.</div></section>
+<section id="kine" data-t="5 Kinematics"><h2>Fluid kinematics</h2><p>A <b>streamline</b> is tangent to the velocity everywhere. Flow is <b>steady</b> if nothing changes with time at a point, and <b>uniform</b> if velocity does not change along the flow.</p><div class="f">Continuity (3D incompressible): ∂u/∂x + ∂v/∂y + ∂w/∂z = 0
+Stream function: u = ∂ψ/∂y,  v = −∂ψ/∂x
+Irrotational flow has a velocity potential φ</div><div class="panel"><h3>Potential flow patterns</h3><div class="ctl"><label>Pattern<select id="pat"><option value="cyl">Flow past a cylinder</option><option value="half">Uniform flow and source</option><option value="uni">Uniform flow</option></select></label><label>Free stream speed = <output id="o_U0"></output><input type="range" id="U0" min="0.5" max="3" step="0.1" value="1.5"></label><label>Circulation (cylinder) = <output id="o_gam"></output><input type="range" id="gam" min="0" max="20" step="1" value="0"></label><label>Source strength = <output id="o_src"></output><input type="range" id="src" min="1" max="12" step="1" value="6"></label></div><svg id="s_flow" viewBox="0 0 520 300" role="img" aria-label="Streamlines"></svg><p id="flowmsg"></p></div></section>
+<section id="bern" data-t="6 Bernoulli"><h2>Continuity and Bernoulli’s equation</h2><p>Where a pipe narrows, velocity rises and pressure falls. Bernoulli’s equation holds for steady, incompressible, frictionless flow along a streamline.</p><div class="f">A1V1 = A2V2 = Q
+p/ρg + V²/2g + z = constant</div><div class="panel"><h3>Contraction in a horizontal pipe</h3><div class="ctl"><label>Discharge (L/s) = <output id="o_Q"></output><input type="range" id="Q" min="5" max="100" step="1" value="40"></label><label>Inlet diameter (mm) = <output id="o_D1"></output><input type="range" id="D1" min="100" max="300" step="10" value="200"></label><label>Throat diameter (mm) = <output id="o_D2"></output><input type="range" id="D2" min="50" max="300" step="10" value="120"></label><label>Inlet pressure head (m) = <output id="o_p1"></output><input type="range" id="p1" min="1" max="20" step="0.5" value="6"></label></div><svg id="s_bern" viewBox="0 0 520 320" role="img" aria-label="Pipe with energy and hydraulic grade lines"></svg><div class="out" id="r_bern"></div><p>Orange: total energy line. Purple: hydraulic grade line.</p></div></section>
+<section id="meas" data-t="7 Flow measurement"><h2>Venturimeter, orifice and notches</h2><p>Every measuring device turns a change of head into discharge. A <b>coefficient of discharge</b> corrects the ideal value for losses.</p><div class="f">Venturimeter  Q = Cd A1A2 √(2gh) / √(A1² − A2²)
+Orifice       Q = Cd a √(2gH)      Cd = Cc × Cv
+Rectangular notch  Q = (2/3) Cd √(2g) L H^1.5
+V notch            Q = (8/15) Cd √(2g) tan(θ/2) H^2.5</div><div class="two"><div class="panel"><h3>Notches and weirs</h3><div class="ctl"><label>Head H (m) = <output id="o_nH"></output><input type="range" id="nH" min="0.05" max="0.6" step="0.01" value="0.25"></label><label>Rectangular crest L (m) = <output id="o_nL"></output><input type="range" id="nL" min="0.2" max="2" step="0.1" value="1"></label><label>V notch angle (°) = <output id="o_nA"></output><input type="range" id="nA" min="30" max="120" step="5" value="90"></label></div><svg id="s_notch" viewBox="0 0 520 220" role="img" aria-label="Discharge against head"></svg><div class="out" id="r_notch"></div><p>Cd = 0.62. Teal: rectangular. Orange: V notch.</p></div><div class="panel"><h3>Venturimeter and orifice</h3><div class="ctl"><label>Venturi head h (m) = <output id="o_vh"></output><input type="range" id="vh" min="0.1" max="5" step="0.1" value="1.5"></label><label>Orifice head H (m) = <output id="o_oH"></output><input type="range" id="oH" min="0.5" max="8" step="0.5" value="3"></label></div><svg id="s_jet" viewBox="0 0 520 220" role="img" aria-label="Jet from a tank orifice"></svg><div class="out" id="r_meas"></div><p>Venturi: 200 × 100 mm, Cd = 0.98. Orifice: 50 mm, Cd = 0.62, Cv = 0.97.</p></div></div></section>
+<section id="mom" data-t="8 Momentum"><h2>Momentum equation and jet forces</h2><p>The net force on a control volume equals the rate of change of momentum of the fluid.</p><div class="f">F = ρQ (V2 − V1)
+Plate normal to jet: F = ρaV²     Moving plate: F = ρa(V − u)²
+Symmetrical curved vane: F = ρaV²(1 − cos β)</div><div class="panel"><h3>Jet striking a surface</h3><div class="ctl"><label>Target<select id="jt"><option value="flat">Flat plate, normal</option><option value="move">Moving flat plate</option><option value="vane">Fixed curved vane</option></select></label><label>Jet speed V (m/s) = <output id="o_jv"></output><input type="range" id="jv" min="2" max="40" step="1" value="20"></label><label>Jet diameter (mm) = <output id="o_jd"></output><input type="range" id="jd" min="10" max="150" step="5" value="50"></label><label>Plate speed u (m/s) = <output id="o_ju"></output><input type="range" id="ju" min="0" max="30" step="1" value="5"></label><label>Deflection β (°) = <output id="o_jb"></output><input type="range" id="jb" min="30" max="180" step="5" value="120"></label></div><svg id="s_mom" viewBox="0 0 520 240" role="img" aria-label="Jet and target"></svg><div class="out" id="r_mom"></div></div></section>
+<section id="re" data-t="9 Laminar and turbulent"><h2>Reynolds number and pipe flow</h2><p>Reynolds number is the ratio of inertial to viscous force. In a pipe, flow is laminar below about 2000 and turbulent above about 4000.</p><div class="f">Re = VD/ν
+Laminar:  u = umax [1 − (r/R)²],  V = umax/2
+Hagen–Poiseuille:  hf = 32μVL / (ρgD²)</div><div class="panel"><h3>Velocity profile</h3><div class="ctl"><label>Mean velocity (m/s) = <output id="o_rv"></output><input type="range" id="rv" min="0.005" max="2" step="0.005" value="0.03"></label><label>Diameter (mm) = <output id="o_rd"></output><input type="range" id="rd" min="10" max="300" step="5" value="50"></label><label>Fluid at about 20 °C<select id="rf"><option value="1e-6">Water</option><option value="1.5e-5">Air</option><option value="1e-4">Light oil</option></select></label></div><svg id="s_re" viewBox="0 0 520 220" role="img" aria-label="Velocity profile in a pipe"></svg><div class="out" id="r_re"></div></div></section>
+<section id="loss" data-t="10 Head loss"><h2>Losses in pipes</h2><p><b>Major loss</b> is due to friction along the pipe. <b>Minor losses</b> occur at entrances, bends, valves and exits.</p><div class="f">Darcy–Weisbach  hf = f L V² / (2gD)
+Laminar f = 64/Re
+Turbulent (Swamee–Jain) f = 0.25 / [log10(ε/3.7D + 5.74/Re^0.9)]²
+Minor loss hm = K V²/2g</div><div class="panel"><h3>Pipeline calculator (water)</h3><div class="ctl"><label>Discharge (L/s) = <output id="o_lq"></output><input type="range" id="lq" min="1" max="200" step="1" value="40"></label><label>Diameter (mm) = <output id="o_ld"></output><input type="range" id="ld" min="50" max="500" step="10" value="200"></label><label>Length (m) = <output id="o_ll"></output><input type="range" id="ll" min="10" max="2000" step="10" value="500"></label><label>Roughness ε (mm) = <output id="o_le"></output><input type="range" id="le" min="0" max="3" step="0.02" value="0.26"></label><label>Sum of minor K = <output id="o_lk"></output><input type="range" id="lk" min="0" max="20" step="0.5" value="2"></label></div><svg id="s_loss" viewBox="0 0 520 260" role="img" aria-label="Friction factor against Reynolds number"></svg><div class="out" id="r_loss"></div><p>Friction factor here is the Darcy value, four times the Fanning value.</p></div></section>
+<section id="dim" data-t="11 Similitude"><h2>Dimensional analysis and model similarity</h2><p>Models are tested so that the governing dimensionless number matches the prototype. <b>Buckingham’s π theorem</b>: n variables with m fundamental dimensions give (n − m) dimensionless groups.</p><div class="f">Froude   Fr = V/√(gL)      (free surface: spillways, ships)
+Reynolds Re = VL/ν         (pipes, submerged bodies)
+Scale ratio Lr = prototype / model</div><div class="panel"><h3>Scale up a model test (same fluid)</h3><div class="ctl"><label>Similarity law<select id="law"><option value="fr">Froude</option><option value="re">Reynolds</option></select></label><label>Scale ratio Lr = <output id="o_Lr"></output><input type="range" id="Lr" min="2" max="100" step="1" value="25"></label><label>Model velocity (m/s) = <output id="o_mv"></output><input type="range" id="mv" min="0.1" max="10" step="0.1" value="1.2"></label><label>Model discharge (L/s) = <output id="o_mq"></output><input type="range" id="mq" min="1" max="200" step="1" value="20"></label></div><svg id="s_dim" viewBox="0 0 520 200" role="img" aria-label="Model and prototype sizes"></svg><div class="out" id="r_dim"></div></div></section>
+<section id="quiz" data-t="Quiz"><h2>Check yourself</h2><p id="score"></p><div id="qs"></div></section>
+</main>
+<footer><div class="wrap">© 2026 Er. Bhola Sankar Soren. All rights reserved.<br>Soren Construction World Pvt. Ltd. No part of these notes may be reproduced or redistributed without the author's permission.</div></footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id),f=(x,n=2)=>x.toFixed(n),V=id=>+$(id).value,PI=Math.PI;
+const C='var(--green)',R='var(--red)',G='var(--blue)',K='var(--ink)',M='var(--mute)',S='var(--soft)';
+const ln=(a,b,c,d,col=K,w=1.5,ex='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="${w}" ${ex}/>`;
+const tx=(x,y,s,a='middle',col='')=>`<text x="${x}" y="${y}" text-anchor="${a}"${col?` style="fill:${col}"`:''}>${s}</text>`;
+const dot=(x,y,col=R,r=5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`;
+const circ=(x,y,r,col=K,fill='none',w=2)=>`<circle cx="${x}" cy="${y}" r="${Math.max(0,r)}" fill="${fill}" stroke="${col}" stroke-width="${w}"/>`;
+const rect=(x,y,w,h,fill,ex='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${fill}" ${ex}/>`;
+const pd=p=>'M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
+const path=(p,col,w=2.5,fill='none')=>`<path d="${pd(p)}" fill="${fill}" stroke="${col}" stroke-width="${w}"/>`;
+const out=(id,a)=>$(id).innerHTML=a.map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join('');
+const bind=(ids,fn)=>{ids.forEach(i=>$(i).addEventListener('input',fn));fn()};
+const show_=(ids,unit={})=>ids.forEach(i=>$('o_'+i).textContent=$(i).value+(unit[i]||''));
+const bad=(id,r,msg)=>{$(id).innerHTML=tx(260,100,msg);$(r).innerHTML=''};
+const g=9.81,W='var(--soft)',inr=x=>Math.round(x).toLocaleString('en-IN');
+const arrow=(x1,y1,x2,y2,col,w=2.5)=>{const a=Math.atan2(y2-y1,x2-x1),p=d=>`${x2-10*Math.cos(a+d)},${y2-10*Math.sin(a+d)}`;return ln(x1,y1,x2,y2,col,w)+`<polygon points="${x2},${y2} ${p(.4)} ${p(-.4)}" fill="${col}"/>`};
+const frame=(x0,x1,y0,y1,X,Y,d=1,xl='')=>{let s='';for(let k=0;k<=4;k++){const y=y0+(y1-y0)*k/4,x=x0+(x1-x0)*k/4;s+=ln(X(x0),Y(y),X(x1),Y(y),'var(--line)',.7)+tx(X(x0)-6,Y(y)+4,f(y,d),'end')+tx(X(x),Y(y0)+16,f(x,d))}return s+(xl?tx(X(x1),Y(y0)+31,xl,'end'):'')};
+
+bind(['mu','U','gap'],()=>{const mu=V('mu'),U=V('U'),h=V('gap')/1000,tau=mu*U/h;show_(['mu','U','gap']);
+let s=rect(60,50,400,130,W)+rect(60,180,400,14,M)+rect(60,36,400,14,K)+arrow(400,22,400+U*30,22,R);for(let k=1;k<=6;k++){const y=180-k*130/6;s+=arrow(150,y,150+k*U*13,y,C)}s+=ln(150,180,150+6*U*13,50,C,1)+tx(455,120,'h','end');
+$('s_vis').innerHTML=s+tx(260,212,'fixed plate');out('r_vis',[['Velocity gradient',f(U/h,0)+' /s'],['Shear stress τ',f(tau,1)+' Pa'],['Force on plate',f(tau*.5,1)+' N'],['Power',f(tau*.5*U,1)+' W']])});
+
+bind(['liq','cd'],()=>{const m=$('liq').value==='m',sig=m?.485:.0728,th=m?130:0,rho=m?13600:1000,d=V('cd')/1000,h=4*sig*Math.cos(th*PI/180)/(rho*g*d)*1000;show_(['cd']);
+const half=8+V('cd')*3,y=140-h*1.6;$('s_cap').innerHTML=rect(80,140,360,60,W)+ln(80,140,440,140,C,2)+rect(260-half,y,2*half,185-y,W)+ln(260-half,20,260-half,185)+ln(260+half,20,260+half,185)+`<path d="M${260-half} ${y}q${half} ${m?-14:14} ${2*half} 0" fill="none" stroke="${C}" stroke-width="3"/>`+tx(260+half+10,(y+140)/2+4,'h = '+f(h,2)+' mm','start');
+out('r_cap',[[m?'Capillary depression':'Capillary rise',f(Math.abs(h),2)+' mm'],['Droplet excess pressure',f(4*sig/d,0)+' Pa']])});
+
+bind(['sf','sm','h1','h2'],()=>{const sf=V('sf'),sm=V('sm'),h1=V('h1')/100,h2=V('h2')/100,p=1000*g*(sm*h2-sf*h1);show_(['sf','sm','h1','h2']);
+const base=220,yA=base-h1*250,yR=base-h2*250;
+$('s_man').innerHTML=rect(180,base,40,50,R)+rect(180,250,170,30,R)+rect(310,yR,40,250-yR,R)+rect(180,yA,40,base-yA,W)+rect(120,yA-20,80,40,W,`stroke="${K}"`)+circ(120,yA,20,K,W)+tx(120,yA+4,'A')+ln(180,yA+20,180,280)+ln(220,yA-20,220,250)+ln(220,250,310,250)+ln(180,280,350,280)+ln(310,40,310,250)+ln(350,40,350,280)+ln(220,base,440,base,M,1,'stroke-dasharray="4"')+ln(350,yR,440,yR,M,1,'stroke-dasharray="4"')+tx(450,(base+yR)/2+4,'h2','start')+ln(100,yA,100,base,M,1)+ln(100,base,180,base,M,1,'stroke-dasharray="4"')+tx(92,(yA+base)/2+4,'h1','end')+tx(330,32,'open');
+out('r_man',[['Gauge pressure at A',f(p/1000,2)+' kPa'],['Head of pipe fluid',f(p/(1000*g*sf),3)+' m'],['Absolute pressure',f(p/1000+101.3,2)+' kPa']])});
+
+bind(['gb','gd','gs','gt'],()=>{const b=V('gb'),d=V('gd'),s=V('gs'),th=V('gt')*PI/180,hb=s+d/2*Math.sin(th),A=b*d;show_(['gb','gd','gs','gt'],{gt:'°'});
+if(!(hb>0))return bad('s_gate','r_gate','A horizontal gate at the surface carries no force. Lower it or tilt it.');
+const F=1000*g*A*hb,hcp=hb+(b*d**3/12)*Math.sin(th)**2/(A*hb),deep=s+d*Math.sin(th),k=Math.min(220/Math.max(deep,1),260/Math.max(d*Math.cos(th),.1),60),x0=200,y0=30,P=t=>[x0+t*Math.cos(th)*k,y0+(s+t*Math.sin(th))*k];
+const top=P(0),bot=P(d),n=[-Math.sin(th),Math.cos(th)],pp=t=>{const q=P(t),m=(s+t*Math.sin(th))/(deep||1)*90;return[q[0]+n[0]*m,q[1]+n[1]*m]};
+let sv=rect(20,y0,480,240,W)+ln(20,y0,500,y0,C,2)+tx(495,y0-7,'water surface','end')+path([top,pp(0),pp(d),bot],G,1.5);
+const tcp=Math.sin(th)>1e-6?(hcp/Math.sin(th)-s/Math.sin(th)):d/2,cp=P(tcp);
+sv+=ln(...top,...bot,K,6)+arrow(cp[0]+n[0]*100,cp[1]+n[1]*100,cp[0]+n[0]*4,cp[1]+n[1]*4,R,3)+dot(...P(d/2),C,4)+dot(...cp,R,4)+tx(cp[0]+n[0]*108,cp[1]+n[1]*108-4,'F','middle',R);
+$('s_gate').innerHTML=sv;out('r_gate',[['Depth of centroid',f(hb)+' m'],['Total force F',f(F/1000,1)+' kN'],['Centre of pressure depth',f(hcp,3)+' m'],['Below centroid by',f(hcp-hb,3)+' m']])});
+
+bind(['bB','bH','bs','bt'],()=>{const B=V('bB'),H=V('bH'),s=V('bs'),t=V('bt');show_(['bB','bH','bs','bt'],{bt:'°'});
+const k=Math.min(280/B,160/H),h=s*H,sink=s>=1,yw=170,X=260;
+if(sink){$('s_buoy').innerHTML=rect(20,70,480,220,W)+ln(20,70,500,70,C,2)+rect(X-B*k/2,285-H*k,B*k,H*k,M)+tx(260,45,s>1?'Denser than water: the block sinks':'Same density: fully submerged, not floating');$('r_buoy').innerHTML='';return}
+const BM=B*B/(12*h),GM=h/2+BM-H/2,Wt=s*1000*g*B*H*6,a=t*PI/180,ang=GM>=0?t:t;
+const yK=yw+h*k,yG=yK-H/2*k,pt=(x,y)=>{const dx=x-X,dy=y-yw;return[X+dx*Math.cos(a)-dy*Math.sin(a),yw+dx*Math.sin(a)+dy*Math.cos(a)]};
+const Gp=pt(X,yG),Bp=[pt(X,yw+h/2*k)[0]-BM*Math.sin(a)*k,pt(X,yw+h/2*k)[1]],Mp=pt(X,yK-(h/2+BM)*k),Mc=[Mp[0],Math.max(14,Mp[1])];
+$('s_buoy').innerHTML=rect(20,yw,480,120,W)+`<g transform="rotate(${ang} ${X} ${yw})">`+rect(X-B*k/2,yK-H*k,B*k,H*k,'var(--line)',`fill-opacity=".7" stroke="${K}" stroke-width="2"`)+ln(X,yK,X,Math.max(10,yK-(h/2+BM)*k),M,1,'stroke-dasharray="4"')+`</g>`+ln(20,yw,500,yw,C,2)+arrow(Gp[0],Gp[1],Gp[0],Gp[1]+55,R)+arrow(Bp[0],Bp[1]+55,Bp[0],Bp[1],C)+dot(...Gp,R)+dot(...Bp,C)+dot(...Mc,K)+tx(Gp[0]-10,Gp[1]-4,'G','end')+tx(Bp[0]+10,Bp[1]+60,'B','start')+tx(Mc[0]+10,Mc[1]+4,Mp[1]<14?'M (above)':'M','start');
+out('r_buoy',[['Draught h',f(h)+' m'],['BM',f(BM)+' m'],['GM',f(GM,3)+' m'],['State',GM>.001?'Stable':GM<-.001?'Unstable':'Neutral'],[GM>=0?'Righting moment':'Overturning moment',f(Math.abs(Wt*GM*Math.sin(a))/1000,1)+' kN·m']])});
+
+bind(['pat','U0','gam','src'],()=>{const p=$('pat').value,U=V('U0'),Gm=V('gam'),m=V('src'),a=2;show_(['U0','gam','src']);
+const vel=(x,y)=>{const r2=x*x+y*y;if(p==='uni')return[U,0];if(p==='half')return[U+m*x/(2*PI*r2),m*y/(2*PI*r2)];return[U*(1-a*a*(x*x-y*y)/(r2*r2))+Gm*y/(2*PI*r2),-U*a*a*2*x*y/(r2*r2)-Gm*x/(2*PI*r2)]};
+const X=x=>260+x*30,Y=y=>150-y*30,trace=(x,y)=>{const pts=[[X(x),Y(y)]];for(let i=0;i<900;i++){const v=vel(x,y),sp=Math.hypot(...v);if(sp<1e-3)break;const mx=x+v[0]/sp*.03,my=y+v[1]/sp*.03,w=vel(mx,my),sw=Math.hypot(...w)||1;x+=w[0]/sw*.06;y+=w[1]/sw*.06;if(Math.abs(x)>8.7||Math.abs(y)>5||(p==='cyl'&&x*x+y*y<a*a))break;pts.push([X(x),Y(y)])}return pts};
+const line=q=>q.length>2?`<path class="flow" d="M${q.map(z=>z[0].toFixed(1)+' '+z[1].toFixed(1)).join('L')}" fill="none" stroke="${C}" stroke-width="1.8"/>`:'';
+let s='';for(let y=-4.75;y<=4.8;y+=.5)s+=line(trace(-8.6,y));
+if(p==='half'){for(let k=1;k<12;k++){const t=k*PI/6;s+=line(trace(.25*Math.cos(t),.25*Math.sin(t)))}s+=dot(X(0),Y(0),R,6)}
+if(p==='cyl')s+=circ(X(0),Y(0),a*30,K,'var(--line)');
+$('s_flow').innerHTML=s;$('flowmsg').textContent=p==='uni'?'Parallel, equally spaced streamlines: uniform flow.':p==='half'?`The stagnation point lies ${f(m/(2*PI*U))} units upstream of the source.`:Gm===0?'Symmetric pattern: no lift and no drag in ideal flow.':'Circulation speeds the flow on one side and slows it on the other, which gives lift (Magnus effect).'});
+
+bind(['Q','D1','D2','p1'],()=>{const Q=V('Q')/1000,D1=V('D1')/1000,D2=V('D2')/1000,h1=V('p1');show_(['Q','D1','D2','p1']);
+const v1=Q/(PI*D1*D1/4),v2=Q/(PI*D2*D2/4),H=h1+v1*v1/(2*g),h2=H-v2*v2/(2*g),hi=Math.max(H,1)*1.1,lo=Math.min(0,h2)*1.1,Y=v=>20+(hi-v)/(hi-lo)*190,r1=D1*130,r2=D2*130,cy=265;
+const xs=[40,160,220,300,360,480],rs=[r1,r1,r2,r2,r1,r1].map(r=>r/1.2),hh=[h1,h1,h2,h2,h1,h1],top=xs.map((x,i)=>[x,cy-rs[i]]),bot=xs.map((x,i)=>[x,cy+rs[i]]).reverse();
+let s=`<path d="${pd([...top,...bot])}Z" fill="${W}" stroke="${K}" stroke-width="2"/>`+`<path class="flow" d="M45 ${cy}H475" stroke="${C}" stroke-width="3" fill="none"/>`+ln(40,Y(0),480,Y(0),M,1,'stroke-dasharray="3"')+tx(34,Y(0)+4,'0','end')+path([[40,Y(H)],[480,Y(H)]],R)+path(xs.map((x,i)=>[x,Y(hh[i])]),G)+tx(484,Y(H)+4,'TEL','start')+tx(484,Y(h1)+14,'HGL','start');
+[[100,h1],[260,h2]].forEach(([x,v])=>{if(v>0)s+=rect(x-4,Y(v),8,cy-rs[x<200?0:2]-Y(v),C,'opacity=".55"');s+=tx(x+9,Y(v)+18,f(v,2)+' m','start')});
+$('s_bern').innerHTML=s;out('r_bern',[['V1',f(v1)+' m/s'],['V2',f(v2)+' m/s'],['Throat pressure head',f(h2)+' m'],['Total head',f(H)+' m'],['Note',h2<-10.3?'Below vapour limit: flow cannot occur as modelled':h2<0?'Below atmospheric: cavitation risk':'Pressure above atmospheric']])});
+
+bind(['nH','nL','nA'],()=>{const H=V('nH'),L=V('nL'),an=V('nA'),k=.62*Math.sqrt(2*g),qr=h=>2/3*k*L*h**1.5,qv=h=>8/15*k*Math.tan(an*PI/360)*h**2.5;show_(['nH','nL','nA']);
+const mx=Math.max(qr(.6),qv(.6))*1000,X=h=>55+h/.6*440,Y=q=>185-q/mx*170,hs=[...Array(41)].map((_,i)=>i*.015);
+$('s_notch').innerHTML=frame(0,.6,0,mx,X,Y,2,'head (m)')+path(hs.map(h=>[X(h),Y(qr(h)*1000)]),C)+path(hs.map(h=>[X(h),Y(qv(h)*1000)]),R)+dot(X(H),Y(qr(H)*1000),C)+dot(X(H),Y(qv(H)*1000),R)+tx(58,12,'Q (L/s)','start');
+out('r_notch',[['Rectangular Q',f(qr(H)*1000,1)+' L/s'],['V notch Q',f(qv(H)*1000,1)+' L/s']])});
+bind(['vh','oH'],()=>{const h=V('vh'),H=V('oH'),A1=PI*.04/4,A2=PI*.01/4,Qv=.98*A1*A2*Math.sqrt(2*g*h)/Math.sqrt(A1*A1-A2*A2),v=.97*Math.sqrt(2*g*H),Qo=.62*PI*.0025/4*Math.sqrt(2*g*H),drop=1.5,range=v*Math.sqrt(2*drop/g);show_(['vh','oH']);
+const k=Math.min(17,380/range),x0=80,yo=190-drop*k,ys=yo-H*k;
+const pts=[...Array(31)].map((_,i)=>{const t=i/30*Math.sqrt(2*drop/g);return[x0+v*t*k,yo+.5*g*t*t*k]});
+$('s_jet').innerHTML=rect(20,ys,60,yo-ys+6,W)+ln(20,ys,80,ys,C,2)+ln(20,Math.min(ys,yo)-10,20,yo+6)+ln(80,Math.min(ys,yo)-10,80,yo-4)+ln(20,yo+6,80,yo+6)+`<path class="flow" d="${pd(pts)}" fill="none" stroke="${C}" stroke-width="3"/>`+ln(20,190,500,190,M,2)+tx(x0+range*k,208,f(range,2)+' m')+tx(50,ys-6,'H');
+out('r_meas',[['Venturimeter Q',f(Qv*1000,1)+' L/s'],['Orifice jet speed',f(v,2)+' m/s'],['Orifice Q',f(Qo*1000,2)+' L/s'],['Range for 1.5 m drop',f(range,2)+' m']])});
+
+bind(['jt','jv','jd','ju','jb'],()=>{const t=$('jt').value,v=V('jv'),d=V('jd')/1000,u=V('ju'),b=V('jb'),a=PI*d*d/4;show_(['jv','jd','ju','jb'],{jb:'°'});
+const vr=t==='move'?Math.max(0,v-u):v,F=1000*a*vr*vr*(t==='vane'?1-Math.cos(b*PI/180):1),wd=4+d*140,jet=p=>`<path class="flow" d="${p}" fill="none" stroke="${C}" stroke-width="${wd}" opacity=".8"/>`;
+let s=rect(20,105,60,30,M)+tx(50,160,'nozzle')+jet('M80 120H300');
+if(t==='vane'){const c=Math.cos(b*PI/180),sn=Math.sin(b*PI/180);[1,-1].forEach(k=>{const ex=300+120*c,ey=120-k*90*sn;s+=jet(`M300 120Q${350} 120 ${350+80*c} ${120-k*(20+75*sn)}`)});s+=`<path d="M340 40Q290 120 340 200" fill="none" stroke="${K}" stroke-width="5"/>`}
+else s+=rect(302,35,14,170,K)+jet('M296 120V40')+jet('M296 120V200');
+if(t==='move'&&u>0)s+=arrow(320,220,320+u*4,220,R)+tx(320,237,'u');
+s+=F>0?arrow(350,120,350+Math.min(140,25+Math.log10(1+F)*28),120,R,5)+tx(430,108,'F','middle',R):'';
+$('s_mom').innerHTML=s;out('r_mom',[['Jet discharge',f(a*v*1000,1)+' L/s'],['Force on surface',f(F,0)+' N'],['Power delivered',f(t==='move'?F*u/1000:0,2)+' kW'],['Note',t==='move'&&u>=v?'Plate outruns the jet: no force':t==='move'?'Single plate, mass striking is ρa(V − u)':'Fixed surface does no work']])});
+
+bind(['rv','rd','rf'],()=>{const v=V('rv'),D=V('rd')/1000,nu=V('rf'),Re=v*D/nu,type=Re<2000?'Laminar':Re<=4000?'Transitional':'Turbulent';show_(['rv','rd']);
+const lam=Re<2000,um=lam?2*v:v*1.224,u=r=>lam?um*(1-r*r):um*Math.pow(Math.max(0,1-Math.abs(r)),1/7),X=a=>60+a/(2.4*v)*400,Y=r=>110-r*80;
+let s=rect(60,30,440,160,W)+ln(60,30,500,30,K,4)+ln(60,190,500,190,K,4);for(let k=-4;k<=4;k++){const r=k/5;s+=arrow(60,Y(r),X(u(r)),Y(r),C,2)}
+const rs=[...Array(101)].map((_,i)=>-1+i*.02);s+=path(rs.map(r=>[X(u(r)),Y(r)]),R,2.5)+tx(495,20,type,'end');
+$('s_re').innerHTML=s;out('r_re',[['Reynolds number',inr(Re)],['Flow regime',type],['Centre-line velocity',Re>=2000&&Re<=4000?'uncertain':f(um,3)+' m/s']])});
+
+const ff=(Re,rr)=>Re<2000?64/Re:.25/Math.log10(rr/3.7+5.74/Re**.9)**2;
+bind(['lq','ld','ll','le','lk'],()=>{const Q=V('lq')/1000,D=V('ld')/1000,L=V('ll'),e=V('le')/1000,Kk=V('lk'),v=Q/(PI*D*D/4),Re=v*D/1e-6,fr=ff(Re,e/D),hf=fr*L*v*v/(2*g*D),hm=Kk*v*v/(2*g);show_(['lq','ld','ll','le','lk']);
+const X=r=>60+(Math.log10(r)-3)/5*430,Y=a=>225-Math.min(a,.1)/.1*205;let s='';for(let k=0;k<=5;k++)s+=ln(60,Y(k*.02),490,Y(k*.02),'var(--line)',.7)+tx(54,Y(k*.02)+4,f(k*.02,2),'end');for(let k=3;k<=8;k++)s+=tx(X(10**k),242,'10^'+k);
+const curve=rr=>path([...Array(81)].map((_,i)=>10**(Math.log10(4000)+i/80*(8-Math.log10(4000)))).map(r=>[X(r),Y(ff(r,rr))]),C);
+s+=curve(e/D)+path([[X(1000),Y(.064)],[X(2000),Y(.032)]],G)+tx(495,257,'Re','end')+tx(66,16,'f','start');if(Re>=1000&&Re<=1e8)s+=dot(X(Re),Y(fr),R,6);
+$('s_loss').innerHTML=s;out('r_loss',[['Velocity',f(v)+' m/s'],['Reynolds number',inr(Re)],['Friction factor f',f(fr,4)+(Re>=2000&&Re<=4000?' (transition, uncertain)':'')],['Friction loss hf',f(hf)+' m'],['Minor loss',f(hm)+' m'],['Pumping power lost',f(1000*g*Q*(hf+hm)/1000)+' kW']])});
+
+bind(['law','Lr','mv','mq'],()=>{const fr=$('law').value==='fr',L=V('Lr'),v=V('mv'),q=V('mq')/1000;show_(['Lr','mv','mq']);
+const vr=fr?Math.sqrt(L):1/L,qr=fr?L**2.5:L,w=Math.max(4,300/L);
+const boat=(x,w,n)=>`<path d="M${x} 130h${w}l${-w*.15} ${w*.18}h${-w*.7}z" fill="${C}"/>`+tx(x+w/2,190,n);
+$('s_dim').innerHTML=rect(20,130,480,45,W)+boat(40,w,'model')+boat(170,300,'prototype')+tx(320,100,L+' × longer');
+out('r_dim',[['Prototype velocity',f(v*vr,3)+' m/s'],['Prototype discharge',f(q*qr,2)+' m³/s'],['Time ratio',f(fr?Math.sqrt(L):L*L,2)],['Force ratio',fr?inr(L**3):'1']])});
+
+const Q=[['A fluid is a substance that',['Resists shear with fixed deformation','Deforms continuously under shear','Cannot be compressed'],1,'Even a tiny shear keeps it deforming.'],
+['The SI unit of dynamic viscosity is',['Pa·s','m²/s','N/m'],0,'m²/s is kinematic viscosity, N/m is surface tension.'],
+['The centre of pressure of a vertical surface lies',['Above the centroid','At the centroid','Below the centroid'],2,'Pressure increases with depth.'],
+['A floating body is stable when',['M is above G','M is below G','B is above M'],0,'GM must be positive.'],
+['Bernoulli’s equation is a statement of conservation of',['Mass','Energy','Momentum'],1,'Each term is energy per unit weight.'],
+['Discharge over a V notch varies as',['H^0.5','H^1.5','H^2.5'],2,'A rectangular notch gives H^1.5.'],
+['Laminar friction factor at Re = 1600 is',['0.02','0.04','0.064'],1,'64 / 1600 = 0.04.'],
+['A spillway model is scaled by which law?',['Reynolds','Froude','Weber'],1,'Gravity governs free surface flow.']];
+let done=0,right=0;const score=()=>$('score').textContent=`Score: ${right} of ${done} answered (${Q.length} questions).`;score();
+Q.forEach(([q,o,a,why],n)=>{const d=document.createElement('div');d.className='panel q';d.innerHTML=`<b>Q${n+1}. ${q}</b>`+o.map(x=>`<button>${x}</button>`).join('')+'<p></p>';const bs=d.querySelectorAll('button');let used=false;
+bs.forEach((b,i)=>b.onclick=()=>{if(used)return;used=true;done++;if(i===a)right++;else b.classList.add('no');bs[a].classList.add('ok');d.querySelector('p').textContent=(i===a?'Correct. ':'Not quite. ')+why;score()});$('qs').appendChild(d)});
+
+const secs=[...document.querySelectorAll('section')];
+$('nav').innerHTML=secs.map(s=>`<a href="#${s.id}">${s.dataset.t}</a>`).join('');
+function show(){const id=secs.some(s=>'#'+s.id===location.hash)?location.hash.slice(1):'prop';secs.forEach(s=>s.classList.toggle('on',s.id===id));
+document.querySelectorAll('nav a').forEach(a=>{const on=a.hash==='#'+id;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on){const n=$('nav');n.scrollLeft=a.offsetLeft-n.clientWidth/2}})}
+addEventListener('hashchange',()=>{show();const n=document.querySelector('nav');if(n.getBoundingClientRect().top<=1)window.scrollTo(0,n.offsetTop)});show();
+})();
+</script>
+
+</body></html>
